@@ -45,7 +45,7 @@ $cs_dir     = 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlenco
 				</div>
 			</div>
 			<div class="location__map">
-				<iframe src="<?php echo esc_url( $cs_map ); ?>" title="<?php echo esc_attr( sprintf( /* translators: %s: street address. */ __( 'Map showing %s', 'credera' ), $cs_address ) ); ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+				<iframe width="600" height="450" src="<?php echo esc_url( $cs_map ); ?>" title="<?php echo esc_attr( sprintf( /* translators: %s: street address. */ __( 'Map showing %s', 'credera' ), $cs_address ) ); ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
 			</div>
 		</div>
 	</div>

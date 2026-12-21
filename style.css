@@ -517,7 +517,8 @@ ul, ol { margin: 0; padding: 0; }
 /* ==========================================================================
    Location
    ========================================================================== */
-.location { display: grid; grid-template-columns: .9fr 1.1fr; gap: 28px; align-items: stretch; }
+.location { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 28px; align-items: stretch; }
+.location > * { min-width: 0; }
 .location__card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-sm); }
 .contact-list { list-style: none; margin-bottom: 26px; }
 .contact-list li { display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--navy-50); }
@@ -533,8 +534,10 @@ ul, ol { margin: 0; padding: 0; }
 .contact-list__line { display: block; }
 .contact-list__icon { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; background: var(--navy-100); color: var(--navy-800); }
 .location__actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.location__map { border-radius: var(--radius-lg); overflow: hidden; min-height: 380px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
-.location__map iframe { display: block; width: 100%; height: 100%; min-height: 380px; border: 0; }
+/* The map box is a flex column so the iframe stretches to the card's height on desktop;
+   once the columns stack, the iframe itself takes an aspect ratio (see media queries). */
+.location__map { display: flex; flex-direction: column; width: 100%; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); border: 1px solid var(--border); background: var(--navy-50); }
+.location__map iframe { display: block; flex: 1 1 auto; width: 100% !important; max-width: 100%; height: auto; min-height: 380px; border: 0; }
 
 /* ==========================================================================
    Footer
@@ -704,7 +707,8 @@ ul, ol { margin: 0; padding: 0; }
 	.nav__call { display: inline-flex; }
 	.topbar__hours { display: none; }
 	.steps { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
-	.location { grid-template-columns: 1fr; }
+	.location { grid-template-columns: minmax(0, 1fr); }
+	.location__map iframe { flex: none; min-height: 0; height: 420px; }
 }
 
 @media (max-width: 640px) {
@@ -735,7 +739,7 @@ ul, ol { margin: 0; padding: 0; }
 	.footer__contact .icon { margin-top: 12px; }
 	.footer__contact a, .footer__contact span, .contact-list a { display: inline-block; padding: 9px 0; }
 	.topbar__phone { padding: 9px 0; margin-top: -9px; margin-bottom: -9px; }
-	.location__map, .location__map iframe { min-height: 300px; }
+	.location__map iframe { height: 340px; }
 	.cart-item, .cart__summary { padding: 20px 18px; }
 	.cart-item__main { flex-direction: column; gap: 10px; }
 	.cart-item__price { text-align: left; }
